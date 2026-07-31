@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contreras Confecção | Uniformes e vestuário profissional</title>
+  <meta name="description" content="Uniformes, jalecos e soluções sob medida em uma vitrine digital voltada para empresas e profissionais.">
+  <meta property="og:title" content="Contreras Confecção">
+  <meta property="og:description" content="Uniformes, jalecos e soluções sob medida em uma vitrine digital voltada para empresas e profissionais.">
+  <meta property="og:image" content="hero-1.jpg">
+  <meta name="theme-color" content="#28181f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#f5efeb; --surface:#fff; --text:#352129; --muted:#7c6870;
+      --accent:#b8896e; --dark:#28181f; --overlay:rgba(37,20,27,.53);
+      --line:color-mix(in srgb,var(--text) 14%,transparent);
+      --container:min(1240px,calc(100% - 40px));
+      --heading:"Cormorant Garamond", serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Manrope",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    body.modal-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    img{display:block;max-width:100%}
+    .container{width:var(--container);margin-inline:auto}
+    .demo-badge{position:fixed;left:18px;bottom:18px;z-index:70;background:rgba(15,15,15,.78);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:9px 12px;border-radius:999px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+    .header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:.3s;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent)}
+    .header.scrolled{background:color-mix(in srgb,var(--dark) 94%,transparent);backdrop-filter:blur(12px);box-shadow:0 10px 35px rgba(0,0,0,.12)}
+    .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:flex;align-items:baseline;gap:9px;text-transform:uppercase;letter-spacing:.08em}
+    .brand span{font-family:var(--heading);font-size:1.55rem;font-weight:700;letter-spacing:.02em}
+    .brand small{font-size:.72rem;font-weight:700;letter-spacing:.16em;opacity:.82}
+    .nav-links{display:flex;align-items:center;gap:27px;font-size:.84rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .nav-links a{opacity:.88;transition:.2s}
+    .nav-links a:hover{opacity:1;color:var(--accent)}
+    .nav-cta{border:1px solid rgba(255,255,255,.55);padding:11px 16px}
+    .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.4rem}
+    .hero{height:min(860px,100svh);min-height:690px;position:relative;overflow:hidden;background:#111;color:#fff}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;transform:scale(1.025)}
+    .slide.active{opacity:1}
+    .slide img{width:100%;height:100%;object-fit:cover}
+    .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--overlay) 0%,color-mix(in srgb,var(--overlay) 65%,transparent) 44%,rgba(0,0,0,.08) 76%)}
+    .hero-content{position:relative;z-index:3;height:100%;display:flex;align-items:center;padding-top:68px}
+    .hero-copy{max-width:760px}
+    .hero-kicker{display:flex;align-items:center;gap:14px;text-transform:uppercase;font-size:.78rem;letter-spacing:.18em;font-weight:700}
+    .hero-kicker::before{content:"";width:54px;height:1px;background:var(--accent)}
+    .hero h1{font-family:var(--heading);font-size:clamp(3.5rem,7.4vw,7.4rem);line-height:.88;letter-spacing:-.045em;margin:24px 0 24px;font-weight:600;max-width:900px}
+    .hero p{max-width:660px;font-size:1.06rem;color:rgba(255,255,255,.83);margin:0 0 30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:1px solid transparent;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:800;transition:.25s}
+    .btn-primary{background:var(--accent);color:#111}
+    .btn-primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+    .btn-outline{border-color:rgba(255,255,255,.6);color:#fff}
+    .btn-outline:hover{background:#fff;color:#111}
+    .slider-dots{position:absolute;z-index:4;right:calc((100% - min(1240px,calc(100% - 40px)))/2);bottom:42px;display:flex;gap:9px}
+    .slider-dot{width:28px;height:2px;background:rgba(255,255,255,.38);border:0;padding:0}
+    .slider-dot.active{background:#fff}
+    .scroll-label{position:absolute;z-index:4;left:50%;bottom:28px;transform:translateX(-50%);font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;writing-mode:vertical-rl;opacity:.7}
+    section{padding:108px 0}
+    .eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:var(--accent)}
+    .eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+    .section-title{font-family:var(--heading);font-size:clamp(2.6rem,5vw,5rem);line-height:.95;letter-spacing:-.04em;margin:16px 0 0;font-weight:600;max-width:800px}
+    .section-intro{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:42px}
+    .section-intro>p{max-width:480px;color:var(--muted);margin:0}
+    .portfolio{background:var(--surface)}
+    .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+    .filter-btn{border:1px solid var(--line);background:transparent;color:var(--text);padding:9px 15px;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+    .filter-btn.active,.filter-btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .portfolio-card{position:relative;overflow:hidden;min-height:320px;cursor:pointer;background:#222}
+    .portfolio-card:nth-child(1),.portfolio-card:nth-child(4){grid-column:span 7}
+    .portfolio-card:nth-child(2),.portfolio-card:nth-child(3){grid-column:span 5}
+    .portfolio-card:nth-child(5),.portfolio-card:nth-child(6){grid-column:span 6}
+    .portfolio-card.hidden{display:none}
+    .portfolio-card img{width:100%;height:100%;object-fit:cover;transition:.55s}
+    .portfolio-card:hover img{transform:scale(1.045)}
+    .portfolio-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff;background:linear-gradient(180deg,transparent 34%,rgba(0,0,0,.73))}
+    .portfolio-overlay span{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;opacity:.72}
+    .portfolio-overlay h3{font-family:var(--heading);font-size:2rem;line-height:1;margin:8px 0 14px}
+    .view-project,.product-more{width:max-content;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;padding:0 0 5px;text-transform:uppercase;letter-spacing:.09em;font-size:.7rem;font-weight:800}
+    .products{overflow:hidden}
+    .products-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:36px}
+    .carousel-buttons{display:flex;gap:9px}
+    .carousel-btn{width:48px;height:48px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+    .products-track{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:12px}
+    .products-track::-webkit-scrollbar{display:none}
+    .product-card{flex:0 0 min(370px,82vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line)}
+    .product-img{aspect-ratio:4/3;overflow:hidden}
+    .product-img img{width:100%;height:100%;object-fit:cover;transition:.45s}
+    .product-card:hover img{transform:scale(1.04)}
+    .product-content{padding:25px}
+    .product-content>span{font-size:.7rem;letter-spacing:.14em;color:var(--accent);font-weight:800}
+    .product-content h3{font-family:var(--heading);font-size:2rem;line-height:1;margin:10px 0}
+    .product-content p{color:var(--muted);min-height:74px;margin:0 0 18px}
+    .about{background:var(--dark);color:#fff}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+    .about-visual{position:relative;min-height:600px}
+    .about-visual img{width:100%;height:600px;object-fit:cover}
+    .about-visual::after{content:"";position:absolute;left:-28px;bottom:-28px;width:55%;height:45%;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);z-index:0}
+    .about-copy{position:relative;z-index:1}
+    .about-copy .section-title{color:#fff}
+    .about-copy p{color:rgba(255,255,255,.68);font-size:1.04rem}
+    .service-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:30px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.16)}
+    .service-list li{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:.84rem;text-transform:uppercase;letter-spacing:.07em}
+    .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+    .faq-list details{border-bottom:1px solid var(--line);padding:20px 0}
+    .faq-list summary{cursor:pointer;list-style:none;font-weight:700;display:flex;justify-content:space-between;gap:15px}
+    .faq-list summary::after{content:"+";font-size:1.25rem;color:var(--accent)}
+    .faq-list details[open] summary::after{content:"−"}
+    .faq-list p{color:var(--muted);margin:13px 0 0}
+    .contact{background:var(--surface)}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px}
+    .contact-copy p{color:var(--muted);max-width:460px}
+    .contact-links{margin-top:28px;display:grid;gap:13px}
+    .contact-links a{font-weight:700}
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+    .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:15px;border-radius:0;outline:none}
+    .field textarea{min-height:130px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+    .submit-btn{grid-column:1/-1;border:0;background:var(--accent);color:#111;min-height:52px;text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:800}
+    .footer{background:var(--dark);color:rgba(255,255,255,.68);padding:48px 0}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:50px}
+    .footer .brand{color:#fff;margin-bottom:14px}
+    .footer h4{color:#fff;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;margin:0 0 15px}
+    .footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+    .footer small{display:block;margin-top:40px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+    .whatsapp{position:fixed;right:20px;bottom:20px;z-index:69;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;border:0;box-shadow:0 15px 35px rgba(0,0,0,.25);font-weight:900;font-size:1.1rem}
+    .modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.72);padding:24px}
+    .modal.open{display:grid}
+    .modal-panel{position:relative;width:min(1020px,100%);max-height:90vh;overflow:auto;background:var(--surface);color:var(--text);display:grid;grid-template-columns:1.15fr .85fr}
+    .modal-image{min-height:520px}
+    .modal-image img{width:100%;height:100%;object-fit:cover}
+    .modal-copy{padding:42px;display:flex;flex-direction:column;justify-content:center}
+    .modal-copy span{color:var(--accent);font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+    .modal-copy h3{font-family:var(--heading);font-size:3rem;line-height:.95;margin:12px 0 18px}
+    .modal-copy p{color:var(--muted)}
+    .modal-close{position:absolute;top:15px;right:15px;z-index:2;width:42px;height:42px;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:1.35rem}
+    .mobile-menu{display:none}
+    @media(max-width:960px){
+      .nav-links{display:none} .menu-btn{display:block}
+      .mobile-menu{position:fixed;inset:88px 0 auto;background:var(--dark);color:#fff;padding:26px 20px;z-index:49;display:none}
+      .mobile-menu.open{display:grid;gap:18px}
+      .hero{min-height:720px} .hero h1{font-size:clamp(3.2rem,12vw,5.5rem)}
+      .section-intro,.products-head{align-items:flex-start;flex-direction:column}
+      .about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:45px}
+      .about-visual,.about-visual img{min-height:470px;height:470px}
+      .portfolio-card:nth-child(n){grid-column:span 6}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .modal-panel{grid-template-columns:1fr} .modal-image{min-height:360px}
+    }
+    @media(max-width:620px){
+      :root{--container:min(100% - 26px,1240px)}
+      .nav{height:76px} .mobile-menu{inset:76px 0 auto}
+      .brand small{display:none}
+      .hero{height:780px} .hero-content{padding-top:60px}
+      .hero h1{font-size:3.65rem}
+      .hero p{font-size:.96rem}
+      .slider-dots{right:13px}
+      section{padding:82px 0}
+      .section-title{font-size:3rem}
+      .portfolio-grid{gap:10px}
+      .portfolio-card:nth-child(n){grid-column:span 12;min-height:330px}
+      .service-list{grid-template-columns:1fr}
+      .contact-form{grid-template-columns:1fr}
+      .field.full,.submit-btn{grid-column:1}
+      .footer-grid{grid-template-columns:1fr}
+      .modal{padding:10px} .modal-copy{padding:28px} .modal-copy h3{font-size:2.35rem}
+      .demo-badge{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-badge">Conceito não oficial • JESS</div>
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#inicio"><span>Contreras</span><small>Confecção</small></a>
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#sobre">Quem somos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato" class="nav-cta">Contato</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#inicio">Início</a><a href="#portfolio">Portfólio</a><a href="#solucoes">Soluções</a>
+    <a href="#sobre">Quem somos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="slide active"><img src="hero-1.jpg" alt=""></div>
+      <div class="slide"><img src="hero-2.jpg" alt=""></div>
+      <div class="slide"><img src="hero-3.jpg" alt=""></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-kicker">Uniformes e vestuário profissional</div>
+          <h1>Peças profissionais apresentadas com organização e cuidado.</h1>
+          <p>Uniformes, jalecos e soluções sob medida em uma vitrine digital voltada para empresas e profissionais.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">Solicitar orçamento</a>
+            <a href="#portfolio" class="btn btn-outline">Ver portfólio</a>
+          </div>
+        </div>
+      </div>
+      <div class="slider-dots">
+        <button class="slider-dot active" aria-label="Slide 1"></button>
+        <button class="slider-dot" aria-label="Slide 2"></button>
+        <button class="slider-dot" aria-label="Slide 3"></button>
+      </div>
+      <div class="scroll-label">Scroll</div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-intro">
+          <div><div class="eyebrow">Nosso portfólio</div><h2 class="section-title">Categorias para diferentes atividades.</h2></div>
+          <p>Selecione uma categoria e clique em um item para visualizar em destaque e solicitar informações.</p>
+        </div>
+        <div class="filters"><button class="filter-btn active" data-filter="Todos">Todos</button><button class="filter-btn" data-filter="Jalecos">Jalecos</button><button class="filter-btn" data-filter="Corporativo">Corporativo</button><button class="filter-btn" data-filter="Saúde">Saúde</button><button class="filter-btn" data-filter="Personalizados">Personalizados</button></div>
+        <div class="portfolio-grid">
+        <article class="portfolio-card" data-category="Jalecos" tabindex="0"
+          data-title="Jaleco profissional"
+          data-description="Conheça esta solução e solicite mais informações diretamente pelo WhatsApp."
+          data-image="portfolio-1.jpg">
+          <img src="portfolio-1.jpg" alt="Jaleco profissional" loading="lazy">
+          <div class="portfolio-overlay">
+            <span>Jalecos</span>
+            <h3>Jaleco profissional</h3>
+            <button type="button" class="view-project">Ver detalhes</button>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="Saúde" tabindex="0"
+          data-title="Conjunto para saúde"
+          data-description="Conheça esta solução e solicite mais informações diretamente pelo WhatsApp."
+          data-image="portfolio-2.jpg">
+          <img src="portfolio-2.jpg" alt="Conjunto para saúde" loading="lazy">
+          <div class="portfolio-overlay">
+            <span>Saúde</span>
+            <h3>Conjunto para saúde</h3>
+            <button type="button" class="view-project">Ver detalhes</button>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="Corporativo" tabindex="0"
+          data-title="Uniforme corporativo"
+          data-description="Conheça esta solução e solicite mais informações diretamente pelo WhatsApp."
+          data-image="portfolio-3.jpg">
+          <img src="portfolio-3.jpg" alt="Uniforme corporativo" loading="lazy">
+          <div class="portfolio-overlay">
+            <span>Corporativo</span>
+            <h3>Uniforme corporativo</h3>
+            <button type="button" class="view-project">Ver detalhes</button>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="Personalizados" tabindex="0"
+          data-title="Camisa personalizada"
+          data-description="Conheça esta solução e solicite mais informações diretamente pelo WhatsApp."
+          data-image="portfolio-4.jpg">
+          <img src="portfolio-4.jpg" alt="Camisa personalizada" loading="lazy">
+          <div class="portfolio-overlay">
+            <span>Personalizados</span>
+            <h3>Camisa personalizada</h3>
+            <button type="button" class="view-project">Ver detalhes</button>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="Corporativo" tabindex="0"
+          data-title="Vestuário operacional"
+          data-description="Conheça esta solução e solicite mais informações diretamente pelo WhatsApp."
+          data-image="portfolio-5.jpg">
+          <img src="portfolio-5.jpg" alt="Vestuário operacional" loading="lazy">
+          <div class="portfolio-overlay">
+            <span>Corporativo</span>
+            <h3>Vestuário operacional</h3>
+            <button type="button" class="view-project">Ver detalhes</button>
+          </div>
+        </article>
+        <article class="portfolio-card" data-category="Personalizados" tabindex="0"
+          data-title="Peça sob medida"
+          data-description="Conheça esta solução e solicite mais informações diretamente pelo WhatsApp."
+          data-image="portfolio-6.jpg">
+          <img src="portfolio-6.jpg" alt="Peça sob medida" loading="lazy">
+          <div class="portfolio-overlay">
+            <span>Personalizados</span>
+            <h3>Peça sob medida</h3>
+            <button type="button" class="view-project">Ver detalhes</button>
+          </div>
+        </article></div>
+      </div>
+    </section>
+
+    <section class="products" id="solucoes">
+      <div class="container">
+        <div class="products-head">
+          <div><div class="eyebrow">Soluções</div><h2 class="section-title">Encontre o que faz sentido para sua necessidade.</h2></div>
+          <div class="carousel-buttons">
+            <button class="carousel-btn" id="prevProduct" aria-label="Anterior">←</button>
+            <button class="carousel-btn" id="nextProduct" aria-label="Próximo">→</button>
+          </div>
+        </div>
+        <div class="products-track" id="productsTrack">
+        <article class="product-card"
+          data-title="Jalecos"
+          data-description="Modelos profissionais para diferentes áreas de atuação."
+          data-image="portfolio-1.jpg">
+          <div class="product-img"><img src="portfolio-1.jpg" alt="Jalecos" loading="lazy"></div>
+          <div class="product-content">
+            <span>01</span>
+            <h3>Jalecos</h3>
+            <p>Modelos profissionais para diferentes áreas de atuação.</p>
+            <button type="button" class="product-more">Conhecer</button>
+          </div>
+        </article>
+        <article class="product-card"
+          data-title="Uniformes corporativos"
+          data-description="Peças para equipes com apresentação alinhada à identidade do negócio."
+          data-image="portfolio-2.jpg">
+          <div class="product-img"><img src="portfolio-2.jpg" alt="Uniformes corporativos" loading="lazy"></div>
+          <div class="product-content">
+            <span>02</span>
+            <h3>Uniformes corporativos</h3>
+            <p>Peças para equipes com apresentação alinhada à identidade do negócio.</p>
+            <button type="button" class="product-more">Conhecer</button>
+          </div>
+        </article>
+        <article class="product-card"
+          data-title="Vestuário para saúde"
+          data-description="Conjuntos e peças voltados à rotina profissional."
+          data-image="portfolio-3.jpg">
+          <div class="product-img"><img src="portfolio-3.jpg" alt="Vestuário para saúde" loading="lazy"></div>
+          <div class="product-content">
+            <span>03</span>
+            <h3>Vestuário para saúde</h3>
+            <p>Conjuntos e peças voltados à rotina profissional.</p>
+            <button type="button" class="product-more">Conhecer</button>
+          </div>
+        </article>
+        <article class="product-card"
+          data-title="Personalização"
+          data-description="Atendimento para definir modelo, quantidade e detalhes do pedido."
+          data-image="portfolio-4.jpg">
+          <div class="product-img"><img src="portfolio-4.jpg" alt="Personalização" loading="lazy"></div>
+          <div class="product-content">
+            <span>04</span>
+            <h3>Personalização</h3>
+            <p>Atendimento para definir modelo, quantidade e detalhes do pedido.</p>
+            <button type="button" class="product-more">Conhecer</button>
+          </div>
+        </article></div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container about-grid">
+        <div class="about-visual"><img src="portfolio-5.jpg" alt="Contreras Confecção"></div>
+        <div class="about-copy">
+          <div class="eyebrow">Quem somos</div>
+          <h2 class="section-title">Vestuário profissional também comunica identidade.</h2>
+          <p>Modelagem, uso, conforto e apresentação influenciam a escolha de um uniforme. A página separa categorias e facilita o pedido de informações para peças personalizadas.</p>
+          <ul class="service-list"><li>Uniformes</li><li>Jalecos</li><li>Vestuário profissional</li><li>Personalização</li><li>Pedidos em quantidade</li><li>Orçamento</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container faq-grid">
+        <div><div class="eyebrow">Dúvidas frequentes</div><h2 class="section-title">Informações para facilitar o primeiro contato.</h2></div>
+        <div class="faq-list"><details><summary>É possível personalizar os uniformes?</summary><p>As opções devem ser confirmadas conforme modelo, quantidade e necessidade do pedido.</p></details><details><summary>Como pedir orçamento para uma equipe?</summary><p>Informe quantidade aproximada, tipo de peça, tamanhos e prazo desejado.</p></details><details><summary>Vocês atendem profissionais individuais?</summary><p>Entre em contato para confirmar disponibilidade e condições para o tipo de peça.</p></details></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Entre em contato</div>
+          <h2 class="section-title">Solicitar orçamento ou tire suas dúvidas.</h2>
+          <p>Preencha as informações abaixo. Ao enviar, a mensagem será preparada para continuar pelo WhatsApp.</p>
+          <div class="contact-links">
+            <a href="#" class="wa-action">WhatsApp: inserir número oficial</a>
+            <span>Piraquara e região</span>
+            <span>Atendimento sujeito à confirmação</span>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="field"><label for="nome">Nome completo</label><input id="nome" required></div>
+          <div class="field"><label for="cidade">Cidade</label><input id="cidade" required></div>
+          <div class="field full"><label for="interesse">Interesse</label><select id="interesse" required><option value="">Selecione</option><option>Uniformes</option><option>Jalecos</option><option>Vestuário profissional</option><option>Personalização</option><option>Pedidos em quantidade</option><option>Outro</option></select></div>
+          <div class="field full"><label for="mensagem">Mensagem</label><textarea id="mensagem" required placeholder="Conte brevemente o que você precisa."></textarea></div>
+          <button class="submit-btn" type="submit">Enviar via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="brand"><span>Contreras</span><small>Confecção</small></div><p>Uniformes, jalecos e soluções sob medida em uma vitrine digital voltada para empresas e profissionais.</p></div>
+        <div><h4>Navegação</h4><ul><li><a href="#portfolio">Portfólio</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#sobre">Quem somos</a></li><li><a href="#contato">Contato</a></li></ul></div>
+        <div><h4>Contato</h4><ul><li><a href="#" class="wa-action">WhatsApp</a></li><li>Piraquara e região</li><li>Dados oficiais a confirmar</li></ul></div>
+      </div>
+      <small>© 2026 Contreras Confecção. Demonstração conceitual não oficial desenvolvida pela JESS.</small>
+    </div>
+  </footer>
+
+  <button class="whatsapp wa-action" aria-label="WhatsApp">WA</button>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+      <div class="modal-image"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-copy">
+        <span>Detalhes</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+        <button class="btn btn-primary" id="modalWhats">Solicitar orçamento no WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const placeholderPhone = "5541999999999";
+    const businessName = "Contreras Confecção";
+
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 45));
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = [...document.querySelectorAll(".slider-dot")];
+    let slideIndex = 0;
+    function showSlide(i) {
+      slideIndex = (i + slides.length) % slides.length;
+      slides.forEach((s,idx)=>s.classList.toggle("active",idx===slideIndex));
+      dots.forEach((d,idx)=>d.classList.toggle("active",idx===slideIndex));
+    }
+    dots.forEach((d,i)=>d.addEventListener("click",()=>showSlide(i)));
+    setInterval(()=>showSlide(slideIndex+1),5600);
+
+    const filters = [...document.querySelectorAll(".filter-btn")];
+    const cards = [...document.querySelectorAll(".portfolio-card")];
+    filters.forEach(btn => btn.addEventListener("click", () => {
+      filters.forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      const value = btn.dataset.filter;
+      cards.forEach(card => card.classList.toggle("hidden", value !== "Todos" && card.dataset.category !== value));
+    }));
+
+    const productsTrack = document.getElementById("productsTrack");
+    document.getElementById("prevProduct").addEventListener("click",()=>productsTrack.scrollBy({left:-388,behavior:"smooth"}));
+    document.getElementById("nextProduct").addEventListener("click",()=>productsTrack.scrollBy({left:388,behavior:"smooth"}));
+
+    let autoScroll = setInterval(() => {
+      const nearEnd = productsTrack.scrollLeft + productsTrack.clientWidth >= productsTrack.scrollWidth - 10;
+      productsTrack.scrollTo({left: nearEnd ? 0 : productsTrack.scrollLeft + 388, behavior:"smooth"});
+    }, 4200);
+    productsTrack.addEventListener("mouseenter",()=>clearInterval(autoScroll),{once:true});
+
+    const modal = document.getElementById("modal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    let activeInterest = "";
+
+    function openModal(title, description, image) {
+      activeInterest = title;
+      modalTitle.textContent = title;
+      modalDescription.textContent = description;
+      modalImage.src = image;
+      modalImage.alt = title;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.classList.add("modal-open");
+    }
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden","true");
+      document.body.classList.remove("modal-open");
+    }
+
+    cards.forEach(card => card.addEventListener("click",()=>openModal(card.dataset.title,card.dataset.description,card.dataset.image)));
+    document.querySelectorAll(".product-card").forEach(card => card.addEventListener("click",()=>openModal(card.dataset.title,card.dataset.description,card.dataset.image)));
+    document.getElementById("modalClose").addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+    function openWhats(message) {
+      window.open(`https://wa.me/${placeholderPhone}?text=${encodeURIComponent(message)}`,"_blank");
+    }
+    document.querySelectorAll(".wa-action").forEach(el=>el.addEventListener("click",e=>{
+      e.preventDefault();
+      openWhats(`Olá! Gostaria de falar com a ${businessName}.`);
+    }));
+    document.getElementById("modalWhats").addEventListener("click",()=>openWhats(`Olá! Tenho interesse em: ${activeInterest}.`));
+
+    document.getElementById("contactForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const cidade = document.getElementById("cidade").value.trim();
+      const interesse = document.getElementById("interesse").value;
+      const mensagem = document.getElementById("mensagem").value.trim();
+      openWhats(`Olá! Meu nome é ${nome}, sou de ${cidade}. Interesse: ${interesse}. ${mensagem}`);
+    });
+  </script>
+</body>
+</html>
